@@ -1,0 +1,19 @@
+name: Release VixPressure 0.1
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/release-01.yml']
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          echo '60838d22744bfc47c1b0c780b5c11e65f19f51e9dca0466a37b16d81ed82c420  VixPressure-0.1.apk' | sha256sum -c -
+          gh release create v0.1 VixPressure-0.1.apk --target "$GITHUB_SHA" --title "VixPressure 0.1 – Wear OS test" --notes "Standalone offline cuff diary, optional watch pulse, sensor list and CSV export. Blood pressure must be entered manually from a cuff. Awaiting physical watch testing."
